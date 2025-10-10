@@ -19,12 +19,18 @@ export default function Home() {
   return (
     <div className="min-h-screen w-full overflow-x-hidden bg-gradient-to-br from-black  to-black relative">
       <FloatingElements />
+      <FloatingElements />
+      <FloatingElements />
+      <FloatingElements />
       <GradientOrbs />
       
 
 
       <ClassicBackground />
-      <Particles2D />
+      <ClassicBackground />
+      <ClassicBackground />
+      
+      
 
       {/* Content */}
       <div className="relative z-10 max-w-screen-2xl mx-auto">

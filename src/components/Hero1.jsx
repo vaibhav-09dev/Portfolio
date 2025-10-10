@@ -49,6 +49,22 @@ const Hero1 = () => {
           </div>
         </div>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
+           <motion.div
+                initial={{ opacity: 0, x: -30 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 1, delay: 0.5, ease: [0.43, 0.13, 0.23, 0.96] }}
+                viewport={{ once: true }}
+              >
+               <div className="aspect-square mt-6 cursor-target rounded-full border-2 flex items-center justify-center">
+  <Image
+    src="/p1.jpg?height=500&width=500"
+    alt="Profile"
+    width={500}
+    height={500}
+    className="rounded-full object-cover w-full h-full"
+  />
+</div>
+              </motion.div>
           <div className="container mx-auto px-2 text-center">
             <div className="flex flex-col md:flex-row items-center justify-around sm:space-y-8 md:space-y-28 md:space-x-8">
               <motion.div
@@ -57,9 +73,9 @@ const Hero1 = () => {
                 transition={{ duration: 1, delay: 0.2, ease: [0.43, 0.13, 0.23, 0.96] }}
                 className="space-y-6"
               >
-                <h1 className="text-3xl sm:text-4xl md:text-8xl font-light text-gray-800 mb-6 mt-20 sm:mt-0">
+                <h1 className="text-3xl sm:text-4xl md:text-8xl font-light text-gray-800 mb-6 mt-10 sm:mt-0">
                   <span
-                    className="font-script text-4xl sm:text-7xl md:text-9xl mt-5 font-bold italic text-[#b30000]"
+                    className="font-script text-6xl sm:text-7xl md:text-9xl mt-5 font-bold italic text-[#a50404]"
                    
                   >
                     Vaibhav Singh
@@ -111,22 +127,7 @@ const Hero1 = () => {
                   </a>
                 </motion.div>
               </motion.div>
-              <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 1, delay: 0.5, ease: [0.43, 0.13, 0.23, 0.96] }}
-                viewport={{ once: true }}
-              >
-               <div className="aspect-square cursor-target rounded-full border-2 flex items-center justify-center">
-  <Image
-    src="/p1.jpg?height=500&width=500"
-    alt="Profile"
-    width={500}
-    height={500}
-    className="rounded-full object-cover w-full h-full"
-  />
-</div>
-              </motion.div>
+             
             </div>
             <motion.div
               initial={{ opacity: 0 }}
