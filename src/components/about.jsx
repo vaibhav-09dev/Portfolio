@@ -17,7 +17,7 @@ export function About() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-semibold  text-gray-800 mb-6"><span className="cursor-target text-[#b30000]">About <span  className="text-[#cc0000]">Me</span> </span></h2>
+          <h2 className="text-4xl md:text-5xl font-bold  text-gray-800 mb-6"><span className="cursor-target text-[#b30000]">About <span  className="text-[#cc0000]">Me</span> </span></h2>
           <div className="w-24 h-1 bg-gray-800 mx-auto"></div>
         </motion.div>
 
@@ -29,7 +29,7 @@ export function About() {
             viewport={{ once: true }}
           >
             <Card className=" border-0  shadow-lg">
-              <CardContent className="p-4">
+              <CardContent className="p-0">
                 <div className="aspect-square  bg-gray-200 rounded-4xl mb-6 flex items-center justify-center">
                   <video
                     src="/v1.mp4?height=300&width=300"

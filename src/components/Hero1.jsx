@@ -32,7 +32,7 @@ const Hero1 = () => {
         <div className="absolute top-20 right-4 z-10 space-x-4">
           <div className="gap-4 inline-flex md:hidden">
             <a href="https://github.com/vaibhav-09dev" target="_blank" rel="noopener noreferrer">
-              <Button variant="outline" size="icon" className="border-gray-300 cursor-target hover:bg-gray-600">
+              <Button variant="outline" size="icon" className="border-gray-300 cursor-target  hover:bg-gray-600">
                 <Github className="w-5 h-5" />
               </Button>
             </a>
@@ -75,7 +75,7 @@ const Hero1 = () => {
               >
                 <h1 className="text-3xl sm:text-4xl md:text-8xl font-light text-gray-800 mb-6 mt-10 sm:mt-0">
                   <span
-                    className="font-script text-6xl sm:text-7xl md:text-9xl mt-5 font-bold italic text-[#a50404]"
+                    className=" font-script text-6xl sm:text-8xl md:text-9xl mt-5 font-bold italic text-[#a50404]"
                    
                   >
                     Vaibhav Singh
@@ -87,7 +87,7 @@ const Hero1 = () => {
                   transition={{ duration: 1, delay: 0.4, ease: [0.43, 0.13, 0.23, 0.96] }}
                   className="text-xl md:text-2xl text-gray-300 max-w-2xl mx-auto font-bold leading-relaxed"
                 >
-                  I&apos;m a <span className="text-xl md:text-2xl text-gray-300 max-w-2xl mx-auto leading-relaxed"><FlipWords words={words} /></span>
+                  I&apos;m a <span className="text-xl md:text-2xl text-red-900 max-w-2xl mx-auto leading-relaxed"><FlipWords words={words} /></span>
                 </motion.p>
                 <motion.p
                   initial={{ opacity: 0, y: 16 }}
@@ -110,7 +110,7 @@ const Hero1 = () => {
                       </Button>
                     </a>
                     <a href="https://www.linkedin.com/in/vaibhav-singh-1aaa74327/" target="_blank" rel="noopener noreferrer">
-                      <Button variant="outline" size="icon" className="border-gray-300 cursor-target hover:bg-gray-600">
+                      <Button variant="outline" size="icon" className="border-gray-300 cursor-target  hover:bg-gray-600">
                         <Linkedin className="w-5 h-5" />
                       </Button>
                     </a>
