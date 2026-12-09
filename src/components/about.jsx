@@ -1,109 +1,123 @@
-"use client"
+"use client";
 
-import { motion } from "framer-motion"
-import { Card, CardContent } from "@/components/ui/card"
-import Image from "next/image"
-import { Button } from "./ui/button"
-import { Mail,X,Linkedin,TwitterIcon } from "lucide-react"
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import { BrainCircuit, Layers, ShieldCheck, User } from "lucide-react";
+
+const pillars = [
+  {
+    icon: BrainCircuit,
+    title: "Inference & Agent Orchestration",
+    description:
+      "Designing stateful multi-agent graphs, deterministic tool calling, and structured outputs that turn non-deterministic LLMs into reliable software.",
+  },
+  {
+    icon: Layers,
+    title: "Retrieval & Context Engineering",
+    description:
+      "Building hybrid dense + sparse search pipelines, semantic chunking, reranking, and long-term memory layers for grounded, low-hallucination answers.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Evaluation & Production Ops",
+    description:
+      "Shipping with automated LLM-as-a-judge evals, latency/token telemetry, streaming UX, and guardrails so systems hold up under real traffic.",
+  },
+];
 
 export function About() {
+  const [imgError, setImgError] = useState(false);
+
   return (
-    <section id="about" className="py-16 ">
-      <div className="container mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeInOut" , delay: 0.2 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold  text-gray-800 mb-6"><span className="cursor-target text-[#b30000]">About <span  className="text-[#cc0000]">Me</span> </span></h2>
-          <div className="w-24 h-1 bg-gray-800 mx-auto"></div>
-        </motion.div>
-
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+    <section id="about" className="relative py-24 px-6">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-16 grid items-center gap-12 lg:grid-cols-12">
+          {/* Left: Portrait Photo */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8,ease: "easeInOut" }}
-            viewport={{ once: true }}
+            initial={{ opacity: 0, x: -32, scale: 0.96 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1 }}
+            transition={{ duration: 0.65, ease: "easeOut" }}
+            viewport={{ once: true, amount: 0.2 }}
+            className="relative lg:col-span-5"
           >
-            <Card className=" border-0  shadow-lg">
-              <CardContent className="p-0">
-                <div className="aspect-square  bg-gray-200 rounded-4xl mb-6 flex items-center justify-center">
-                  <video
-                    src="/v1.mp4?height=300&width=300"
-                    alt="Profile"
-                    type="video/mp4"
-                    muted
-                    playsInline
-                    preload="auto"
-                    autoPlay
-                    loop
-                    controls={false}
-                    width={300}
-                    height={300}
-                    className="rounded-4xl object-cover w-full h-full"
-                  />
+            <motion.div
+              animate={{ opacity: [0.25, 0.45, 0.25], scale: [0.98, 1.03, 0.98] }}
+              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-4 mx-auto max-w-sm rounded-3xl bg-[radial-gradient(circle,rgba(255,255,255,0.08)_0%,transparent_70%)] blur-2xl"
+            />
+            <div className="group relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-full border border-zinc-800 bg-zinc-950/90 shadow-2xl transition-colors duration-300 hover:border-zinc-600">
+              {!imgError ? (
+                <img
+                  src="/profile.jpg"
+                  alt="Vaibhav Singh — AI Engineer"
+                  onError={() => setImgError(true)}
+                  className="h-full w-full object-cover grayscale-[20%] transition duration-500 group-hover:scale-105 group-hover:grayscale-0"
+                />
+              ) : (
+                <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-b from-zinc-900 via-zinc-950 to-black p-6 text-center">
+                  <div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-zinc-700 bg-zinc-900 text-zinc-400">
+                    <User className="h-10 w-10" />
+                  </div>
+                  <p className="mt-4 text-sm font-medium text-zinc-200">
+                    Photo Unavailable
+                  </p>
                 </div>
-              </CardContent>
-            </Card>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: "easeInOut" }}
-            viewport={{ once: true }}
-            className="space-y-6"
-          >
-            <h3 className="text-2xl font-bold  text-gray-300"> <span className="cursor-target">Hello, I'm Vaibhav Singh</span></h3>
-            <p className="text-gray-400 leading-relaxed font-medium">
-               A dedicated Software Developer from Delhi, India, Motivated by the pursuit of building well-architected, responsive, and impactful digital products. As a B.Tech student in Computer Science and Engineering at <span className="text-gray-200 font-bold">Maharaja Agrasen Institute of Technology (MAIT)</span>, I enjoy solving real-world problems through clean code and smart design.
-                </p>
-            <p className="text-gray-400 leading-relaxed font-medium">
-               I’ve worked on multiple freelancing and side  projects involving both frontend and backend development using tools like <span className="text-gray-200 font-bold">Next.js, React,Node.js and mongoDB</span>. 
-                </p>
-            <p className="text-gray-400 leading-relaxed font-medium">
-              When I'm not coding, you can find me exploring new technologies, contributing to open-source projects, or
-              sharing my knowledge with the developer community.
-            </p> <br />
-
-            <p className="text-4xl font-bold font-serif italic text-gray-300">Let's Connect:</p>
-            <div className="flex justify-center items-center   mt-4">
-              
-              <div className="mr-6">
-                <a href="mailto:vabhsingh@gmail.com">
-                <Button variant="outline" size="icon" className="border-gray-300 cursor-target  md:w-60 w-48 hover:bg-gray-600">
-                  <Mail className="w-8 h-8 mr-2
-                  " />
-                  <p className="md:text-lg text-sm  ">vabhsingh@gmail.com</p>
-                </Button>                </a>
-              </div>
-              <div className="mr-6">
-                 <a href="https://www.linkedin.com/in/vaibhav-singh-1aaa74327/">
-                
-                  <Button variant="outline" size="icon" className="border-gray-300 cursor-target hover:bg-gray-600">
-                  <Linkedin className="w-8 h-8" />
-                </Button>
-                
-                </a>
-              </div>
-              <div>
-                 <a href="https://x.com/Vaibhav0_dev?t=J5U4or5riN_TQRl96jbAgA&s=08">
-                <Button variant="outline" size="icon" className="border-gray-300 cursor-target hover:bg-gray-600 px-1 py-1">
-                  <TwitterIcon className="w-8 h-8" />
-                </Button>
-                
-                  
-                  
-                
-                </a>
-              </div>
+              )}
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
             </div>
           </motion.div>
+
+          {/* Right: About Copy */}
+          <motion.div
+            initial={{ opacity: 0, x: 32 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.65, ease: "easeOut" }}
+            viewport={{ once: true, amount: 0.2 }}
+            className="text-center lg:col-span-7 lg:text-left"
+          >
+            <span className="font-mono text-xs font-semibold uppercase tracking-widest text-zinc-500">
+               About
+            </span>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
+              Bridging Foundation Models &amp;{" "}
+              <span className="bg-gradient-to-b from-white via-zinc-300 to-zinc-500 bg-clip-text text-transparent">
+                Production Systems
+              </span>
+            </h2>
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg lg:mx-0">
+              I'm Vaibhav Singh, an AI Engineer who builds end-to-end products around large language models. From vector indexing and tool orchestration in FastAPI to streaming responses into a Next.js frontend, I focus on making complex AI workflows feel fast, predictable, and easy to use.
+            </p>
+          </motion.div>
+        </div>
+
+        <div className="grid gap-6 md:grid-cols-3">
+          {pillars.map((pillar, index) => {
+            const Icon = pillar.icon;
+            return (
+              <motion.div
+                key={pillar.title}
+                initial={{ opacity: 0, y: 28, scale: 0.97 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 0.5, delay: index * 0.12 }}
+                viewport={{ once: true, amount: 0.2 }}
+                whileHover={{ y: -6 }}
+                className="group rounded-2xl border border-zinc-800/80 bg-zinc-950/70 p-7 backdrop-blur-md transition-colors hover:border-zinc-600"
+              >
+                <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-700 bg-zinc-900 text-zinc-200 transition-transform duration-300 group-hover:scale-110 group-hover:border-zinc-500">
+                  <Icon className="h-5 w-5" />
+                </div>
+                <h3 className="text-lg font-semibold text-zinc-100">
+                  {pillar.title}
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
+                  {pillar.description}
+                </p>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>
-  )
+  );
 }

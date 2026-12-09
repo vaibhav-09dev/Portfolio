@@ -1,191 +1,157 @@
-"use client"
+"use client";
 
-import { motion } from "framer-motion"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { useState } from "react"
-import { ToastContainer, toast } from 'react-toastify';
-import axios from "axios"
-import Link from "next/link"
-import { FaRegPaperPlane } from "react-icons/fa"
-import { Mail, MapPin, Phone } from "lucide-react"
-import { set } from "mongoose"
-
-const contactInfo = [
-  {
-    icon: Mail,
-    title: "Email",
-    value: "saad@example.com",
-    href: "mailto:saad@example.com",
-  },
-  {
-    icon: Phone,
-    title: "Phone",
-    value: "+1 (555) 123-4567",
-    href: "tel:+15551234567",
-  },
-  {
-    icon: MapPin,
-    title: "Location",
-    value: "San Francisco, CA",
-    href: "#",
-  },
-]
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import { ToastContainer, toast } from "react-toastify";
+import axios from "axios";
+import { Mail, MessageSquare, Send } from "lucide-react";
 
 export function Contact() {
-  const [user, setuser] = useState({
+  const [user, setUser] = useState({
     Name: "",
     email: "",
-    message: ""
-  })
-  const [loading, setloading] = useState(false)
-  const Send = async (e) => {
+    message: "",
+  });
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setloading(true);
+    if (!user.Name || !user.email || !user.message) {
+      toast.error("Please fill in all fields.");
+      return;
+    }
+
+    setLoading(true);
     try {
-      await axios.post("http://localhost:3000/api/ConsumerData", user).then((res) => {
-              
-        toast.success(res.data.message);
-        setuser({
-          Name: "",
-          email: "",
-          message: "",
-
-        });
-
-      }).catch((error) => {
-        toast.error(error.response.data.message || "Error adding user");
-        setuser({
-          Name: "",
-        email: "",
-        message :""
-        })
-
-      })
-      await axios.get("http://localhost:3000/api/Sendmail");
-
+      const res = await axios.post("/api/ConsumerData", user);
+      toast.success(res.data?.message || "Thanks for connecting.");
+      setUser({ Name: "", email: "", message: "" });
+      await axios.get("/api/Sendmail").catch(() => null);
+    } catch (error) {
+      toast.error(
+        error?.response?.data?.message || "Unable to send message right now."
+      );
+    } finally {
+      setLoading(false);
     }
-    catch (error) {
-      
-      setuser({
-        Name: "",
-        email: "",
-        message :""
-      })
-
-    }
-    setloading(false);
   };
+
   return (
     <>
-    <ToastContainer
+      <ToastContainer
         position="top-right"
-        autoClose={2000}
+        autoClose={2500}
         hideProgressBar={false}
         newestOnTop={false}
-        closeOnClick={false}
-        rtl={false}
+        closeOnClick
         pauseOnFocusLoss
         draggable
-        
         theme="dark"
-
       />
-    <section id="contact" className="py-22 ">
-      <div className="container mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeInOut" }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold  text-[#bc0000] mb-6"><span className="cursor-target"  >Get In Touch  </span></h2>
-          <div className="w-24 h-1 bg-gray-800 mx-auto"></div>
-        </motion.div>
-
-        <div className="flex flex-col gap-12">
+      <section id="contact" className="relative py-24 px-6">
+        <div className="mx-auto max-w-4xl">
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: "easeInOut" }}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
             viewport={{ once: true }}
-            className="md:space-y-9 space-y-6 px-1 sm:px-8 md:px-44 md:font-semibold"
+            className="mb-12 text-center"
           >
             
-            <p className="text-gray-400 leading-relaxed md:text-lg mb-8">
-              I'm always interested in new opportunities and exciting projects. Whether you have a project in mind or
-              just want to chat about technology, feel free to reach out.
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
+              Let&apos;s Build{" "}
+              <span className="bg-gradient-to-b from-white via-zinc-300 to-zinc-500 bg-clip-text text-transparent">
+                Intelligent Systems
+              </span>
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-sm text-zinc-400 sm:text-base">
+              Looking for an AI Engineer to architect LLM workflows, RAG
+              pipelines, or full-stack AI products? Reach out directly.
             </p>
-<div className=" ml-4 ">
-                  {[
-                    { icon: Mail, text: "vabhsingh@gmail.com", link: "mailto:vabhsingh@gmail.com" },
-
-                  ].map((item, index) => (
-                    <motion.div
-                      key={index}
-                      className="flex "
-                      initial={{ opacity: 0, x: -50 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      whileHover={{ x: 10, scale: 1.05 }}
-                      transition={{ duration: 0.6, delay: 0.4 + index * 0.1, ease: "easeInOut" }}
-                      viewport={{ once: true }}
-                    >
-                      <motion.div
-                        animate={{ rotate: [0] }}
-                        transition={{ duration: 4, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
-                      >
-                        <item.icon className="h-8 w-8 text-red-900 mr-4" />
-                      </motion.div>
-                      <Link href={item.link}><span className="text-gray-200 text-xl">{item.text}</span></Link>
-                    </motion.div>
-                  ))}
-                </div>
-            
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: "easeInOut" }}
-            viewport={{ once: true }}
+            initial={{ opacity: 0, y: 28, scale: 0.98 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            viewport={{ once: true, amount: 0.15 }}
+            className="rounded-2xl border border-zinc-800/80 bg-zinc-950/75 p-6 backdrop-blur-xl sm:p-10"
           >
-             <form className="space-y-4 px-2 sm:px-8 md:px-44" onSubmit={Send}>
-  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-    <input
-      value={user.Name}
-      onChange={(e) => setuser({ ...user, Name: e.target.value })}
-      placeholder="Enter Your Full Name"
-      className=" cursor-target backdrop-blur-md h-11 w-full px-3 rounded-2xl border border-gray-600 text-gray-100 placeholder:text-gray-500 focus:border-blue-400 transition-colors"
-    />
-    <input
-      type="email"
-      value={user.email}
-      onChange={(e) => setuser({ ...user, email: e.target.value })}
-      placeholder="Enter Your Email"
-      className="cursor-target backdrop-blur-md h-11 w-full px-3 rounded-2xl border border-gray-600 text-gray-100 placeholder:text-gray-500 focus:border-blue-400 transition-colors"
-    />
-  </div>
-  <textarea
-    placeholder="Enter Your Message"
-    value={user.message}
-    onChange={(e) => setuser({ ...user, message: e.target.value })}
-    rows={5}
-    className="cursor-target backdrop-blur-md w-full px-3 py-2 rounded-2xl text-lg border border-gray-600 text-gray-100 placeholder:text-gray-500 focus:border-blue-400 transition-colors"
-  />
-  <button
-    type="submit"
-    disabled={loading}
-    onClick={Send}
-    className="w-full h-11 bg-red-900 flex justify-center cursor-target items-center text-white rounded-2xl font-semibold"
-  >
-    {loading ? "Sending..." : "Send Message"} <span className="ml-2 text-white font-bold"> <FaRegPaperPlane size={24} /> </span>
-  </button>
-</form>
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.2 }}
+              viewport={{ once: true }}
+              className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800/80 pb-6"
+            >
+              <a
+                href="mailto:vabhsingh@gmail.com"
+                className="inline-flex items-center gap-3 text-sm font-medium text-zinc-200 transition hover:text-white sm:text-base"
+              >
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-700 bg-zinc-900 text-zinc-200">
+                  <Mail className="h-4 w-4" />
+                </span>
+                vabhsingh@gmail.com
+              </a>
+
+              <motion.a
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                href="https://wa.me/919650234386?text=Hello%20Vaibhav"
+                target="_blank"
+                rel="noreferrer noopener"
+                className="inline-flex items-center gap-2 rounded-full border border-zinc-700 bg-zinc-900 px-4 py-2 text-xs font-semibold text-zinc-200 transition hover:border-zinc-500 hover:text-white"
+              >
+                <MessageSquare className="h-3.5 w-3.5" />
+                Chat on WhatsApp
+              </motion.a>
+            </motion.div>
+
+            <motion.form
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.28 }}
+              viewport={{ once: true }}
+              className="space-y-4"
+              onSubmit={handleSubmit}
+            >
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <input
+                  type="text"
+                  value={user.Name}
+                  onChange={(e) => setUser({ ...user, Name: e.target.value })}
+                  placeholder="Your Full Name"
+                  className="h-12 w-full rounded-xl border border-zinc-800 bg-zinc-900/70 px-4 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-zinc-500 focus:outline-none transition-colors"
+                />
+                <input
+                  type="email"
+                  value={user.email}
+                  onChange={(e) => setUser({ ...user, email: e.target.value })}
+                  placeholder="Your Email Address"
+                  className="h-12 w-full rounded-xl border border-zinc-800 bg-zinc-900/70 px-4 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-zinc-500 focus:outline-none transition-colors"
+                />
+              </div>
+              <textarea
+                placeholder="Tell me about your project, role, or idea..."
+                value={user.message}
+                onChange={(e) => setUser({ ...user, message: e.target.value })}
+                rows={5}
+                className="w-full rounded-xl border border-zinc-800 bg-zinc-900/70 px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-zinc-500 focus:outline-none transition-colors"
+              />
+              <motion.button
+                whileHover={{ scale: 1.01 }}
+                whileTap={{ scale: 0.98 }}
+                type="submit"
+                disabled={loading}
+                className="inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-white text-sm font-semibold text-black shadow-lg shadow-white/5 transition hover:bg-zinc-200 disabled:opacity-60"
+              >
+                {loading ? "Sending..." : "Send Message"}
+                <Send className="h-4 w-4" />
+              </motion.button>
+            </motion.form>
           </motion.div>
         </div>
-      </div>
-    </section>
+      </section>
     </>
-  )
+  );
 }

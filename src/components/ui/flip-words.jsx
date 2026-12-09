@@ -1,6 +1,6 @@
 "use client";
 import React, { useCallback, useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 export const FlipWords = ({
@@ -53,7 +53,7 @@ export const FlipWords = ({
           position: "absolute",
         }}
         className={cn(
-          "z-10 inline-block relative text-left text-red-900 dark:text-red-800 text-xl md:text-2xl  max-w-2xl mx-auto leading-relaxed px-2",
+          "z-10 inline-block relative text-left text-white text-xl md:text-2xl leading-relaxed",
           className
         )}
         key={currentWord}>

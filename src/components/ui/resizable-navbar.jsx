@@ -1,14 +1,13 @@
 "use client";;
 import { cn } from "@/lib/utils";
 
-import { IconMenu2, IconX } from "@tabler/icons-react";
+import { Menu, X } from "lucide-react";
 import {
   motion,
   AnimatePresence,
   useScroll,
   useMotionValueEvent,
-} from "motion/react";
-import { FaLaptopHouse } from "react-icons/fa";
+} from "framer-motion";
 import React, { useRef, useState } from "react";
 
 
@@ -190,9 +189,9 @@ export const MobileNavToggle = ({
   onClick
 }) => {
   return isOpen ? (
-    <IconX className="text-white dark:text-white" onClick={onClick} />
+    <X className="h-6 w-6 text-white cursor-pointer" onClick={onClick} />
   ) : (
-    <IconMenu2 className="text-white dark:text-white" onClick={onClick} />
+    <Menu className="h-6 w-6 text-white cursor-pointer" onClick={onClick} />
   );
 };
 
