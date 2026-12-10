@@ -197,7 +197,7 @@ export function Hero() {
           <motion.a
             whileHover={{ y: -1 }}
             whileTap={{ scale: 0.97 }}
-            href="/resume.pdf"
+            href="/Vaibhav_Singh_Resume1.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 transition hover:text-white"
